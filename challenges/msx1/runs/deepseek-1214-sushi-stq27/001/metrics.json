@@ -1,0 +1,12 @@
+{
+  "events": {
+    "user": 1,
+    "assistant": 31,
+    "Call bash": 40,
+    "Job completed": 40,
+    "Call todo_write": 1,
+    "Call write": 18,
+    "Call read": 2
+  },
+  "recorded_calls": 61
+}

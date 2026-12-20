@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import { MSX, createMapper } from '../emu/machine.js';
+const root = '/Users/LOCAL_USER/code/msx1-deepseek-1214-sushi-stq27';
+const romFile = process.argv[2];
+const painter = process.argv[3] || 'linear';
+const frames = +(process.argv[4] || 300);
+const m = new MSX();
+m.installBios(fs.readFileSync(root + '/bios/cbios_msx1.rom'));
+const rom = fs.readFileSync(root + '/rom/' + romFile);
+m.installCart(rom, createMapper(rom, painter), 1);
+m.bootWithCart();
+const c = m.cpu, v = m.vdp;
+const orig = v.writeControl.bind(v);
+let lastPc = 0, cnt=0;
+v.writeControl = (val)=>{ orig(val); lastPc = c.pc; };
+const seen = {};
+// intercept via wrapping ioWrite
+const mw = m.ioWrite.bind(m);
+m.ioWrite = (port,val)=>{ if ((port & 0xff) === 0x99) { const pc = c.pc; if (!seen[pc]) seen[pc] = []; if (seen[pc].length < 20) seen[pc].push(val); } return mw(port,val); };
+for (let f=0; f<frames; f++) m.runFrame();
+for (const [pc, arr] of Object.entries(seen)) console.log(pc, arr.map(x=>x.toString(16).padStart(2,'0')).join(' '));
+console.log('final', Array.from(v.regs).map(x=>x.toString(16).padStart(2,'0')).join(' '));

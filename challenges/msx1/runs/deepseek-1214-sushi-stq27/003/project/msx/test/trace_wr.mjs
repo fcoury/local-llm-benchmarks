@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import { MSX, createMapper } from '../emu/machine.js';
+const root = '/Users/LOCAL_USER/code/msx1-deepseek-1214-sushi-stq27';
+const [romFile, mapper='linear', framesStr='300'] = process.argv.slice(2);
+const m = new MSX();
+m.installBios(fs.readFileSync(root + '/bios/cbios_msx1.rom'));
+const rom = fs.readFileSync(root + '/rom/' + romFile);
+m.installCart(rom, createMapper(rom, mapper), 1);
+m.bootWithCart();
+const c=m.cpu;
+const calls=[]; let inCall=false;
+const origStep=c.step.bind(c);
+c.step=()=>{ if (!inCall && c.pc===0x0228) { const ret=m.readMem(c.sp)|(m.readMem(c.sp+1)<<8); calls.push(`reg=${c.c} val=${c.b.toString(16).padStart(2,'0')} ret=${ret.toString(16)}`); inCall=true; } const r=origStep(); if (c.pc!==0x0228) inCall=false; return r; };
+for (let f=0; f<+framesStr; f++) m.runFrame();
+console.log(calls.slice(0, 120).join('\n'));

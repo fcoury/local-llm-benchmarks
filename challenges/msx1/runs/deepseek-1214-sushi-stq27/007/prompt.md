@@ -1,0 +1,1 @@
+When I play, the emulator runs much faster than it should. Please fix the speed and check that the games play at their normal pace.

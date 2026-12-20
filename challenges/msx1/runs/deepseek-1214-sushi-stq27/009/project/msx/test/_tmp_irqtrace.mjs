@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import { MSX, createMapper } from '../emu/machine.js';
+const bios = fs.readFileSync('../bios/cbios_msx1.rom');
+const rom = fs.readFileSync('../rom/antartic-adventure.rom');
+const m = new MSX(); m.installBios(bios); m.installCart(rom, createMapper(rom,'linear'), 1); m.bootWithCart();
+for (let i=0;i<300;i++) m.runFrame();
+m.keyboard.setKey(0,2,true); for(let i=0;i<3;i++) m.runFrame(); m.keyboard.setKey(0,2,false);
+for (let i=0;i<300;i++) m.runFrame();
+const orig = m.cpu.step.bind(m.cpu);
+let events=[];
+m.cpu.step = function(){
+  const pc=this.pc; const t0=this.t;
+  if (pc===0x4043 || pc===0x4045) events.push({now:m.now, frame:m.frameCount, pc:pc.toString(16), iff1:this.iff1});
+  return orig();
+};
+const oi = m.cpu.interrupt.bind(m.cpu);
+m.cpu.interrupt = function(){ events.push({now:m.now, frame:m.frameCount, INT:1, pc:this.pc.toString(16)}); return oi(); };
+for (let i=0;i<20;i++) m.runFrame();
+const f = events.filter(e=>e.frame>=m.frameCount-5);
+console.log(events.slice(0,20).map(e=>JSON.stringify(e)).join('\n'));
+console.log('total', events.length);

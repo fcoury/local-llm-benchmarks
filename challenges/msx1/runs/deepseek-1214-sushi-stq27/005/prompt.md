@@ -1,0 +1,5 @@
+Please investigate and fix a gameplay problem in The Castle (the-castle.rom) in the existing MSX1 emulator. Reproduce it in a browser with C-BIOS.
+
+Press Space at the title. Once the first room appears, hold Right for about 0.8 seconds, release for half a second, then hold Left for about 0.7 seconds and release. The hero walks right and stops, but when turning back the room disappears. The C-BIOS logo reappears and the game returns to the title, or a blue screen shows “ERROR: SYNTAX.” Leaving the hero idle keeps the room on screen.
+
+Verify visually across several attempts that the hero can walk both ways, stop on release and keep playing in the same room. Recheck the C-BIOS splash, Antarctic Adventure, Raven and Magical Tree for regressions. Report what you verified and anything still unresolved.

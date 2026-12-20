@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import { MSX, createMapper } from '../emu/machine.js';
+const bios = fs.readFileSync('../bios/cbios_msx1.rom');
+const rom = fs.readFileSync('../rom/antartic-adventure.rom');
+const m = new MSX(); m.installBios(bios); m.installCart(rom, createMapper(rom,'linear'), 1); m.bootWithCart();
+for (let i=0;i<300;i++) m.runFrame();
+m.keyboard.setKey(0,2,true); for(let i=0;i<3;i++) m.runFrame(); m.keyboard.setKey(0,2,false);
+for (let i=0;i<300;i++) m.runFrame();
+const dump = (a,n)=>Array.from({length:n},(_,i)=>m.ram[a+i].toString(16).padStart(2,'0')).join(' ');
+console.log('FD9A:', dump(0xFD9A, 5));
+console.log('FD9F:', dump(0xFD9F, 5));
+console.log('FD94:', dump(0xFD94, 12));
+console.log('FD9D:', dump(0xFD9D, 3));

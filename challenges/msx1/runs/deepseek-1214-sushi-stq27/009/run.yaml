@@ -1,0 +1,7 @@
+model: "DeepSeek V4.1 Flash 1214"
+engine: "Sushi"
+harness: "DSH"
+hardware: "Apple M5 Max, 128 GiB"
+configuration: "STQ 2.7bpw"
+session_sha256: "a98ee4a057f734afa332072f55f21bdf61e6b259122f8728f657d5dcc08e3a85"
+source_files: 126

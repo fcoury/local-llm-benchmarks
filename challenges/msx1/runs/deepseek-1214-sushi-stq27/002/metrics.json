@@ -1,0 +1,18 @@
+{
+  "events": {
+    "user": 2,
+    "assistant": 469,
+    "Call bash": 643,
+    "Job completed": 642,
+    "Call todo_write": 1,
+    "Call write": 23,
+    "Call read": 38,
+    "Call read_image": 113,
+    "Call edit": 12,
+    "Call glob": 2,
+    "Call grep": 1,
+    "Call job_kill": 1,
+    "Job killed": 1
+  },
+  "recorded_calls": 834
+}

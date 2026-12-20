@@ -1,0 +1,1 @@
+Is there a chance that you might be overthinking this? Can you check how other emulators in javascript handle the timing. WMSX comes to mind. Remember that it does MSX2+ as well, so make sure you narrow your investigation to MSX1 code.

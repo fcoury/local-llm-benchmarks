@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSX1 Emulator</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header>
+  <h1>MSX1 <span class="dim">emulator</span></h1>
+  <div class="status">
+    <span id="fps" class="pill" title="emulated frames per second">-- fps</span>
+    <span id="mode" class="pill" title="VDP mode">-</span>
+    <span id="state" class="pill">stopped</span>
+  </div>
+</header>
+
+<main>
+  <section class="screen-wrap">
+    <div class="bezel">
+      <canvas id="screen" width="256" height="192" aria-label="MSX1 video output"></canvas>
+    </div>
+    <div class="screen-bar">
+      <button id="run" class="primary">Run</button>
+      <button id="pause">Pause</button>
+      <button id="reset">Reset</button>
+      <label class="chk"><input type="checkbox" id="sound" checked> Sound</label>
+      <span id="hint">Click the screen, then use the keyboard. Click outside to release keys.</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <label>BIOS
+      <select id="bios"></select>
+    </label>
+    <label>Cartridge (ROM)
+      <select id="rom"></select>
+    </label>
+    <label>Mapper
+      <select id="mapper">
+        <option value="linear" selected>linear (auto: 16K/32K)</option>
+        <option value="simple16k">simple16k (16K pages 4000-7FFF)</option>
+        <option value="konami">konami</option>
+        <option value="ascii8">ascii8</option>
+        <option value="ascii16">ascii16</option>
+      </select>
+    </label>
+    <div class="row">
+      <button id="load">Load &amp; Boot</button>
+      <span id="rominfo" class="dim small"></span>
+    </div>
+    <div id="info" class="info">
+      <div class="dim">ROM info: <span id="romsize">-</span></div>
+      <div class="dim">PC: <span id="pcstat">-</span></div>
+    </div>
+
+    <details class="help">
+      <summary>Controls &amp; keys</summary>
+      <p>Keyboard matrix (international): cursor keys = arrows (or numpad 8/2/4/6), <b>Space</b> fire,
+      <b>Enter</b> = RET, <b>Esc</b>, <b>Tab</b>, <b>Shift</b>, <b>Ctrl</b>, <b>Alt</b> (GRAPH),
+      <b>CapsLock</b>, <b>Backspace</b> (BS), <b>Delete</b> (DEL), <b>Insert</b>, <b>Home</b> (CLS),
+      <b>Pause</b> (STOP), F1-F5 function keys, letters, digits and punctuation (including keypad).</p>
+      <p>Game control: <b>Space</b> / <b>Enter</b> confirms a menu selection or starts a game, arrow keys move the
+      player and <b>Space</b> is fire/jump in keyboard-controlled titles (e.g. Magical Tree "1PLAYER with KEYBOARD",
+      The Castle: Space to start, arrows to move). The joystick port is not connected, so select keyboard play
+      where a game offers a choice.</p>
+    </details>
+  </section>
+</main>
+
+<script type="module" src="/web/main.js"></script>
+</body>
+</html>

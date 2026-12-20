@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import { MSX, createMapper } from '../emu/machine.js';
+const bios = fs.readFileSync('../bios/cbios_msx1.rom');
+const rom = fs.readFileSync('../rom/antartic-adventure.rom');
+const m = new MSX(); m.installBios(bios); m.installCart(rom, createMapper(rom,'linear'), 1); m.bootWithCart();
+for (let i=0;i<300;i++) m.runFrame();
+m.keyboard.setKey(0,2,true); for(let i=0;i<3;i++) m.runFrame(); m.keyboard.setKey(0,2,false);
+for (let i=0;i<300;i++) m.runFrame();
+const v=m.vdp;
+let log=[];
+const ot=v.tickLine.bind(v);
+v.tickLine=function(line){ log.push('tick '+line+' now='+m.now+' frameIrqBefore='+v.frameIrq); ot(line); if (line===192) log.push(' -> frameIrq now '+v.frameIrq); };
+const oi=m.cpu.interrupt.bind(m.cpu);
+m.cpu.interrupt=function(){ log.push('INT now='+m.now+' line-state frameIrq='+v.frameIrq); return oi(); };
+m.runFrame();
+console.log(log.filter(x=>/tick 19[0-9]|INT/.test(x)).join('\n'));
+console.log('line field', v.line);

@@ -1,0 +1,14 @@
+{
+  "events": {
+    "user": 4,
+    "assistant": 54,
+    "Call bash": 319,
+    "Job completed": 317,
+    "Call read": 13,
+    "Call job_output": 1,
+    "Call job_kill": 2,
+    "Job killed": 2,
+    "Call edit": 2
+  },
+  "recorded_calls": 337
+}
