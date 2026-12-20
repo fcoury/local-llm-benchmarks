@@ -1,0 +1,3 @@
+We have MSX1 roms and bios on subfolders here. Write an MSX1 emulator that can be used from a browser and works with the bios and roms on the folders.
+
+Keep changes in this workspace and the BIOS/ROM binaries unchanged. No downloads. Use small modules and work in slices: first get the bundled C-BIOS to boot and render a 256×192 frame, then attempt a bundled plain cartridge with keyboard input. Use short bounded emulator runs, not unbounded loops or background processes. Build and verify the first slice before expanding; keep tool output small and preserve a runnable state along the way. Report observed results and unfinished work without claiming success from a blank frame or fabricated output.
