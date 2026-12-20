@@ -119,13 +119,15 @@
       var pixels = this.pixels;
       var vram = this.vram;
 
-      if (r[1] & 0x40) { // blanked
+      // TMS9918 R1 bit 6 is 1 while the display is enabled (0 blanks it).
+      if (!(r[1] & 0x40)) {
         pixels.fill(r[7] & 0x0f);
       } else if (r[0] & 0x02) {
-        this.drawText();
-      } else if (r[1] & 0x10) {
+        // M1 in R0 selects screen 2 (graphics 2) when M2 in R1 is clear.
         this.drawGraphics2();
-      } else if (r[1] & 0x08) {
+      } else if ((r[1] & 0x18) === 0x10) {
+        this.drawText();
+      } else if ((r[1] & 0x18) === 0x08) {
         this.drawMulticolor();
       } else {
         this.drawGraphics1();

@@ -47,7 +47,7 @@
     }
   };
 
-  var DEFAULT_BIOS = 'cbios_main_msx1.rom';
+  var DEFAULT_BIOS = 'expert_1.1_basic-bios1.rom';
   var DEFAULT_ROM = 'castle-excellent.rom';
 
   var machine = new window.MSXMachine(els.canvas);

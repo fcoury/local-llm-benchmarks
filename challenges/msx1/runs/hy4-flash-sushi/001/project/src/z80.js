@@ -5338,7 +5338,8 @@ Z80.prototype = {
       case 168:
         return this.PPIPortA;
       case 169:
-        return this.msx.keyboard.state[this.PPIPortC & 0xf];
+        var row = this.PPIPortC & 0xf;
+        return row < this.msx.keyboard.state.length ? this.msx.keyboard.state[row] : 255;
       case 170:
         return this.PPIPortC;
       case 171:
@@ -5467,7 +5468,6 @@ Z80.prototype = {
   /** Handle mapper register writes. Returns true when the write was consumed. */
   mapperWrite: function(address, value) {
     if (!this.megarom || !this.cartData || !this.cartPageSelected(address)) return false;
-    if (address < 0x4000 || address > 0x7fff) return false;
     value &= 0xff;
     if (this.mapper === 'konami8') {
       if (address >= 0x5000 && address < 0x5800) this.banks[0] = value;
