@@ -1,0 +1,7 @@
+model: "DeepSeek V4.1 Flash 1214"
+engine: "DwarfStar"
+harness: "DSH"
+hardware: "Apple M5 Max, 128 GiB"
+configuration: "Q2"
+session_sha256: "22d72a46f50d182d89e9ccae1650bf723c953b11936643fcb6366f903f43c0fe"
+source_files: 4
