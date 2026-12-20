@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MSX1 Emulator</title>
+<style>
+  body{background:#111;color:#eee;font-family:system-ui,sans-serif;margin:20px;text-align:center}
+  canvas{background:#000;image-rendering:pixelated;width:768px;height:636px;border:2px solid #555;outline:none}
+  .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px}
+  select,button,input{background:#222;color:#eee;border:1px solid #666;padding:6px 10px;border-radius:4px}
+  button:hover{background:#444}
+  #status{margin-top:10px;min-height:1.2em;color:#9cf}
+  .help{text-align:left;max-width:768px;margin:20px auto;font-size:14px;line-height:1.5;color:#bbb}
+  kbd{background:#333;padding:1px 6px;border-radius:3px;border:1px solid #555}
+</style>
+</head>
+<body>
+<h1>MSX1 Emulator</h1>
+<div class="row">
+  <label>BIOS <select id="biosSel"></select></label>
+  <label>Cartridge <select id="cartSel"><option value="">— No cartridge (BASIC) —</option></select></label>
+  <button id="loadBtn">Load &amp; Run</button>
+  <button id="resetBtn">Reset</button>
+  <button id="pauseBtn">Pause</button>
+</div>
+<div class="row">
+  <input type="file" id="biosFile" accept=".rom,.bin" hidden>
+  <input type="file" id="cartFile" accept=".rom,.bin" hidden>
+  <button id="biosFileBtn">Load BIOS file…</button>
+  <button id="cartFileBtn">Load ROM file…</button>
+  <label>Speed <input type="range" id="speed" min="10" max="100" value="100" style="vertical-align:middle"> <span id="speedVal">100%</span></label>
+</div>
+<canvas id="screen" width="256" height="212" tabindex="0"></canvas>
+<div id="status">Select a BIOS and a cartridge, then Load &amp; Run. Click the screen first so keyboard focus works.</div>
+<div class="help">
+  <b>Keyboard:</b> Click the screen, then type. MSX keys are mapped to your keyboard:
+  letters/numbers as normal, <kbd>Space</kbd>, <kbd>Enter</kbd>, <kbd>Shift</kbd>, <kbd>Backspace</kbd>,
+  <kbd>Tab</kbd> (for Tab), <kbd>Escape</kbd> (ESC), <kbd>Ctrl</kbd> (CONTROL),
+  <kbd>F1</kbd>–<kbd>F4</kbd> function keys. Arrow keys also drive joystick 1:
+  <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> + <kbd>Z</kbd>/<kbd>X</kbd> as fire buttons.
+  <b>Audio:</b> PSG sound via WebAudio (click once to allow audio).
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

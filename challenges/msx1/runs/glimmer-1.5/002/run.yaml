@@ -1,0 +1,7 @@
+model: "Muse Glimmer 1.5"
+engine: "Meta Metal"
+harness: "Pi"
+hardware: "Apple M5 Max, 128 GiB"
+configuration: "INT4 vision, 262144 context, xhigh"
+session_sha256: "0fcdb62f581fc483a4f30c2e4a874324d9b0c67b1edc65da0fcbe1c984033e98"
+source_files: 7

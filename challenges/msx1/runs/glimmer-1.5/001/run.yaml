@@ -1,0 +1,7 @@
+model: "Muse Glimmer 1.5"
+engine: "llama.cpp"
+harness: "Pi"
+hardware: "Apple M5 Max, 128 GiB"
+configuration: "INT4 GGUF"
+session_sha256: "4cce7f7def3b509bd557278f0e891bd8262c3e099649c809bdc3ab601552a0c4"
+source_files: 0

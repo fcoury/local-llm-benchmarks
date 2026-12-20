@@ -1,0 +1,20 @@
+{
+  "events": {
+    "user": 1,
+    "assistant": 63,
+    "Call bash": 207,
+    "Tool result": 223,
+    "Tool error": 8,
+    "Call write emulator.js": 1,
+    "Call write index.html": 1,
+    "Call write app.js": 1,
+    "Compaction": 2,
+    "Call read": 1,
+    "Call write": 4,
+    "Call edit": 1,
+    "Call edit emulator.js": 12,
+    "Call read emulator.js": 3,
+    "aborted": 1
+  },
+  "recorded_calls": 231
+}
