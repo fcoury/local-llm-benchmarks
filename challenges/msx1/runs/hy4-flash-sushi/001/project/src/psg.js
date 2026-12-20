@@ -16,7 +16,8 @@
     this.context = null;
     this.node = null;
     this.gain = null;
-    this.volume = 0.18;
+    this.sampleRate = 44100;
+    this.volume = 0.25;
     this.enabled = true;
   }
 
@@ -55,12 +56,15 @@
       var AudioContextClass = global.AudioContext || global.webkitAudioContext;
       if (!AudioContextClass) return;
       this.context = new AudioContextClass();
+      this.sampleRate = this.context.sampleRate || 44100;
+      if (this.context.state === 'suspended') this.context.resume();
       this.gain = this.context.createGain();
       this.gain.gain.value = this.enabled ? this.volume : 0;
       this.gain.connect(this.context.destination);
 
       var self = this;
-      this.node = this.context.createScriptProcessor(4096, 0, 1);
+      // 1 input channel is more widely supported than 0 (Safari/Firefox).
+      this.node = this.context.createScriptProcessor(4096, 1, 1);
       this.node.onaudioprocess = function (event) {
         var out = event.outputBuffer.getChannelData(0);
         for (var i = 0; i < out.length; i++) out[i] = self.nextSample();
@@ -105,20 +109,25 @@
     nextSample: function () {
       var r = this.regs;
       var i;
+      // The AY runs at 1.75 MHz; tone toggles every 8*N cycles. Convert that
+      // to counter increments per audio sample (about 5 at 44.1 kHz).
+      var clockStep = 8 * this.sampleRate / 1750000;
 
       // Noise LFSR, clocked by register 6.
       var noisePeriod = Math.max(1, r[6]);
-      if (++this.noiseCounter >= noisePeriod) {
-        this.noiseCounter = 0;
+      this.noiseCounter += clockStep;
+      while (this.noiseCounter >= noisePeriod) {
+        this.noiseCounter -= noisePeriod;
         var bit = ((this.lfsr & 1) ^ ((this.lfsr >> 1) & 1)) ? 1 : 0;
         this.lfsr = (this.lfsr >> 1) | (bit << 16);
         this.noiseState = this.lfsr & 1;
       }
 
-      // Envelope generator.
+      // Envelope generator (steps at half the tone clock).
       var envPeriod = Math.max(1, r[11] | (r[12] << 8));
-      if (++this.envelopeCounter >= envPeriod) {
-        this.envelopeCounter = 0;
+      this.envelopeCounter += clockStep / 2;
+      while (this.envelopeCounter >= envPeriod) {
+        this.envelopeCounter -= envPeriod;
         this.envelopeStep = (this.envelopeStep + 1) & 31;
       }
       var envVolume = this.envelopeVolume();
@@ -127,8 +136,9 @@
       var sum = 0;
       for (i = 0; i < 3; i++) {
         var period = Math.max(1, r[i * 2] | (r[i * 2 + 1] << 8));
-        if (++this.toneCounter[i] >= period) {
-          this.toneCounter[i] = 0;
+        this.toneCounter[i] += clockStep;
+        while (this.toneCounter[i] >= period) {
+          this.toneCounter[i] -= period;
           this.toneState[i] ^= 1;
         }
         var tone = (mixer & (1 << i)) ? 1 : this.toneState[i];

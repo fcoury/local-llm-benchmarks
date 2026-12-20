@@ -6,6 +6,7 @@
   --text: #e7e9f3;
   --muted: #9aa1ba;
   --accent: #4bd6a0;
+  --screen-width: 768px;
 }
 
 * { box-sizing: border-box; }
@@ -171,6 +172,8 @@ kbd {
 
 .screen-area {
   text-align: center;
+  min-width: 0;
+  overflow-x: auto;
 }
 
 .bezel {
@@ -184,7 +187,7 @@ kbd {
 
 canvas {
   display: block;
-  width: min(100%, 768px);
+  width: var(--screen-width);
   height: auto;
   aspect-ratio: 4 / 3;
   background: #000;
@@ -201,7 +204,7 @@ canvas:focus-visible {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  max-width: 768px;
+  width: var(--screen-width);
   margin: 0.8rem auto 0;
   color: var(--muted);
   font-size: 0.82rem;

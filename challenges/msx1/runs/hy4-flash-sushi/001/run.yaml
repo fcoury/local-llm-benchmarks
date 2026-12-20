@@ -1,0 +1,7 @@
+model: "Hy4 Flash STQ 4bpw"
+engine: "Sushi 1.9.0-dev2"
+harness: "Pi"
+hardware: "Apple M5 Max, 128 GiB"
+configuration: "61528ba, Pi 1.7.0 high, temperature 0.9, top-p 1, context 128K, output 32K, 94 GiB"
+session_sha256: "5182925ae8fd5d37f0083e60ddd9f2ccc6a13829514d0fd4587d1146c99b211b"
+source_files: 12

@@ -19,8 +19,9 @@ up in the selector without creating a manifest by hand.
 > Opening `index.html` directly with `file://` will not work because browsers
 > block `fetch()` of local files. Use the server.
 
-On load the page selects `cbios_main_msx1.rom` and `castle-excellent.rom`
-and starts them. Pick a different BIOS/cartridge and press **Load & run**.
+On load the page selects `expert_1.1_basic-bios1.rom` and
+`castle-excellent.rom` and starts them. Pick a different BIOS/cartridge and
+press **Load & run**.
 
 ## What is included
 
@@ -39,10 +40,11 @@ and starts them. Pick a different BIOS/cartridge and press **Load & run**.
 
 All files in `bios/` are offered in the BIOS drop-down. Recommended:
 
-- `cbios_main_msx1.rom` – full C-BIOS MSX1 BIOS + BASIC (default)
+- `expert_1.1_basic-bios1.rom` – MSX1 BIOS + BASIC (default, best compatibility
+  with the included cartridges)
+- `expert_1.0_basic-bios1.rom`, `hotbit_1.2_basic-bios1.rom`
+- `cbios_main_msx1.rom` – full C-BIOS MSX1 BIOS + BASIC
 - `cbios_msx1.rom` – combined C-BIOS image
-- `expert_1.0_basic-bios1.rom`, `expert_1.1_basic-bios1.rom`
-- `hotbit_1.2_basic-bios1.rom`
 - `cbios_logo_msx1.rom` – logo-only image, not a full boot BIOS
 
 `bios/LICENSE` is shipped unchanged with the original BIOS files.
@@ -58,7 +60,10 @@ switching schemes used by the larger ROMs in `rom/`:
 | `kings-valley-2.rom` | Konami 8 KB, `$5000`/`$7000`/`$9000`/`$B000` |
 | `playhouse-strippoker.rom` | Konami 8 KB (RAM-backed game) |
 | `pac-01.rom` | ASCII-8 style `$6000`–`$7800` banks |
-| other small ROMs | plain (`AB` header is stripped automatically) |
+| other small ROMs | plain (the 10-byte `AB` header is kept so the BIOS can find the entry point) |
+
+Only BIOS images have an optional `AB` header stripped; cartridge headers are
+left in place because the MSX BIOS scans `$4000` for them.
 
 Mapper selection uses filename hints plus ROM size (`detectMSXMapper` in
 `src/machine.js`), so dropping in another ROM usually needs no changes.
@@ -70,8 +75,13 @@ Mapper selection uses filename hints plus ROM size (`detectMSXMapper` in
   - `Alt` = GRAPH, `CapsLock` = CAPS, `Esc` = ESC, `Enter` = RETURN.
 - Click the screen if keys do not register.
 - **Speed**: 0.5×, 1× or 2×.
-- **Volume / Mute**: controls the emulated PSG. Click the screen or a button
-  once before expecting sound; browsers require a user gesture for audio.
+- **Screen scale**: 1×–5× (256×192 up to 1280×960). Scales only the
+  emulator canvas, not the rest of the page; if it is wider than the window,
+  the screen area gets its own horizontal scrollbar.
+- **Volume / Mute**: controls the emulated PSG. Any click, tap or keypress
+  unlocks Web Audio (browsers require a user gesture); the auto-loaded game
+  stays silent until you interact once. Some games leave their PSG channels
+  muted during attract/gameplay sequences, so not every title produces notes.
 - **Fullscreen** enlarges the bezel.
 - **Restart** reloads the current BIOS/cartridge.
 

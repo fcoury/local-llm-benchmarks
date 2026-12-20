@@ -1,0 +1,134 @@
+[
+  {
+    "idx": 0,
+    "bios": "cbios_msx1.rom",
+    "rom": "",
+    "noCartridgeChoice": true
+  },
+  {
+    "idx": 1,
+    "bios": "cbios_msx1.rom",
+    "rom": "antartic-adventure.rom",
+    "idle": "65080a318a52",
+    "before": "af5438096719",
+    "start": "cff9bfe9ed8c",
+    "right": "cff9bfe9ed8c"
+  },
+  {
+    "idx": 2,
+    "bios": "cbios_msx1.rom",
+    "rom": "blockbuster.rom",
+    "idle": "b467b42526eb",
+    "before": "b467b42526eb",
+    "start": "ac56565aa315",
+    "right": "ac56565aa315"
+  },
+  {
+    "idx": 3,
+    "bios": "cbios_msx1.rom",
+    "rom": "castle-excellent.rom",
+    "idle": "d2953587707d",
+    "before": "d2953587707d",
+    "start": "fa9773c46621",
+    "right": "585c75b45fb4"
+  },
+  {
+    "idx": 4,
+    "bios": "cbios_msx1.rom",
+    "rom": "circus-charlie.rom",
+    "idle": "72a3e421f722",
+    "before": "4a59860b776c",
+    "start": "6cae5a5e5ad5",
+    "right": "ed24610198e4"
+  },
+  {
+    "idx": 5,
+    "bios": "cbios_msx1.rom",
+    "rom": "fantastic-football.rom",
+    "idle": "9c18cbe85d84",
+    "before": "9c18cbe85d84",
+    "start": "db6429b93134",
+    "right": "db6429b93134"
+  },
+  {
+    "idx": 6,
+    "bios": "cbios_msx1.rom",
+    "rom": "kings-valley-2.rom",
+    "idle": "ab431c1d39f8",
+    "before": "ab431c1d39f8",
+    "start": "28e2a33928ff",
+    "right": "28e2a33928ff"
+  },
+  {
+    "idx": 7,
+    "bios": "cbios_msx1.rom",
+    "rom": "kings-valley-enhanced.rom",
+    "idle": "e5266ad0998c",
+    "before": "c2a0a403e59e",
+    "start": "71eb5b8c289d",
+    "right": "6cae5a5e5ad5"
+  },
+  {
+    "idx": 8,
+    "bios": "cbios_msx1.rom",
+    "rom": "magical-tree.rom",
+    "idle": "5778ce62decf",
+    "before": "4d8850b83cb3",
+    "start": "14a82581f7ed",
+    "right": "8dd34b09d610"
+  },
+  {
+    "idx": 9,
+    "bios": "cbios_msx1.rom",
+    "rom": "pac-01.rom",
+    "idle": "f92029178286",
+    "before": "f92029178286",
+    "start": "dc206ddcaab5",
+    "right": "dc206ddcaab5"
+  },
+  {
+    "idx": 10,
+    "bios": "cbios_msx1.rom",
+    "rom": "playhouse-strippoker.rom",
+    "idle": "f92029178286",
+    "before": "f92029178286",
+    "start": "dc206ddcaab5",
+    "right": "dc206ddcaab5"
+  },
+  {
+    "idx": 11,
+    "bios": "cbios_msx1.rom",
+    "rom": "raven.rom",
+    "idle": "72a3e421f722",
+    "before": "a014c53a4342",
+    "start": "e63504a0414d",
+    "right": "b6b3e4e54221"
+  },
+  {
+    "idx": 12,
+    "bios": "cbios_msx1.rom",
+    "rom": "solo.rom",
+    "idle": "34f362960651",
+    "before": "34f362960651",
+    "start": "da8e0e7f22e2",
+    "right": "da8e0e7f22e2"
+  },
+  {
+    "idx": 13,
+    "bios": "cbios_msx1.rom",
+    "rom": "the-castle.rom",
+    "idle": "f799b2fbb1df",
+    "before": "f799b2fbb1df",
+    "start": "931876951102",
+    "right": "f5bdb214ffba"
+  },
+  {
+    "idx": 14,
+    "bios": "expert_1.1_basic-bios1.rom",
+    "rom": "pac-01.rom",
+    "idle": "28b45469c74b",
+    "before": "28b45469c74b",
+    "start": "e8e4e15f52f0",
+    "right": "e8e4e15f52f0"
+  }
+]

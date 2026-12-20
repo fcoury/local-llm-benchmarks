@@ -36,8 +36,17 @@
         <option value="2">2&times;</option>
       </select>
 
-      <label for="volume-range">Volume <span id="volume-label">18%</span></label>
-      <input id="volume-range" type="range" min="0" max="50" value="18">
+      <label for="scale-select">Screen scale</label>
+      <select id="scale-select">
+        <option value="1">1&times; (256 &times; 192)</option>
+        <option value="2">2&times; (512 &times; 384)</option>
+        <option value="3" selected>3&times; (768 &times; 576)</option>
+        <option value="4">4&times; (1024 &times; 768)</option>
+        <option value="5">5&times; (1280 &times; 960)</option>
+      </select>
+
+      <label for="volume-range">Volume <span id="volume-label">25%</span></label>
+      <input id="volume-range" type="range" min="0" max="100" value="25">
 
       <label class="checkbox">
         <input id="mute-checkbox" type="checkbox">

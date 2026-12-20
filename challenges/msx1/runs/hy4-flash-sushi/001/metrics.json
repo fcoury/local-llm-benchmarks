@@ -1,0 +1,49 @@
+{
+  "events": {
+    "user": 12,
+    "Call bash": 379,
+    "Tool result": 505,
+    "Tool error": 19,
+    "Call read /workspace/src/z80.js": 11,
+    "Call edit /workspace/src/z80.js": 3,
+    "Call write /workspace/src/vdp.js": 1,
+    "Call edit /workspace/src/vdp.js": 10,
+    "Call write /workspace/src/psg.js": 1,
+    "Compaction": 7,
+    "Call write /workspace/src/machine.js": 1,
+    "Call read /workspace/src/keyboard.js": 4,
+    "Call write /workspace/src/keyboard.js": 1,
+    "Call write /workspace/index.html": 1,
+    "Call write /workspace/style.css": 1,
+    "Call write /workspace/src/main.js": 1,
+    "Call write /workspace/server.py": 1,
+    "Call write": 1,
+    "Call edit /workspace/src/machine.js": 1,
+    "aborted": 2,
+    "Call read /workspace/src/vdp.js": 9,
+    "Call read /workspace/src/machine.js": 2,
+    "Call read /workspace/style.css": 2,
+    "Call read": 66,
+    "assistant": 11,
+    "Call edit": 4,
+    "Call read /workspace/src/main.js": 5,
+    "Call edit /workspace/src/main.js": 5,
+    "Call read /workspace/src/psg.js": 3,
+    "Call read /workspace/index.html": 2,
+    "Call edit /workspace/src/psg.js": 2,
+    "Call edit /workspace/index.html": 2,
+    "Call edit /workspace/style.css": 4,
+    "Call read /workspace/server.py": 1,
+    "error": 2
+  },
+  "recorded_calls": 524,
+  "monitor": {
+    "tool_calls": 524,
+    "tool_errors": 19,
+    "guard_stops": 0
+  },
+  "first_guided_checkpoint": {
+    "tool_calls": 285,
+    "image_requests_after_resume": 116
+  }
+}

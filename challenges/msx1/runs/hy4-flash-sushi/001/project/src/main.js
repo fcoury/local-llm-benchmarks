@@ -9,6 +9,7 @@
     restart: document.getElementById('restart-button'),
     pause: document.getElementById('pause-button'),
     speed: document.getElementById('speed-select'),
+    scale: document.getElementById('scale-select'),
     volume: document.getElementById('volume-range'),
     volumeLabel: document.getElementById('volume-label'),
     mute: document.getElementById('mute-checkbox'),
@@ -119,6 +120,16 @@
     return response.arrayBuffer();
   }
 
+  function applyScale() {
+    // Only the canvas (and its caption) use this variable; the rest of the
+    // interface keeps its normal size.
+    var scale = Number(els.scale.value) || 3;
+    var width = (256 * scale) + 'px';
+    document.documentElement.style.setProperty('--screen-width', width);
+    // Setting it directly too avoids any shrink-to-fit ambiguity in the bezel.
+    els.canvas.style.width = width;
+  }
+
   function applyOptions() {
     var volume = Number(els.volume.value) / 100;
     els.volumeLabel.textContent = els.volume.value + '%';
@@ -126,9 +137,15 @@
     machine.psg.setEnabled(!els.mute.checked);
   }
 
+  var audioUnlocked = false;
+
   function ensureAudio() {
-    // Browsers only allow audio after a user gesture.
+    // Browsers only allow audio after a user gesture. Try on every gesture
+    // until the context is really running, not just on the Load button.
     machine.psg.start();
+    if (!audioUnlocked && machine.psg.context && machine.psg.context.state === 'running') {
+      audioUnlocked = true;
+    }
   }
 
   function updateStatus(now) {
@@ -239,12 +256,16 @@
       ensureAudio();
       loadSelected();
     });
-    els.restart.addEventListener('click', restart);
+    els.restart.addEventListener('click', function () {
+      ensureAudio();
+      restart();
+    });
     els.pause.addEventListener('click', function () {
       if (running) pause();
       else start();
     });
     els.speed.addEventListener('change', applyOptions);
+    els.scale.addEventListener('change', applyScale);
     els.volume.addEventListener('input', applyOptions);
     els.mute.addEventListener('change', applyOptions);
     els.canvas.addEventListener('pointerdown', function () {
@@ -257,7 +278,12 @@
       else if (els.canvas.requestFullscreen) els.canvas.requestFullscreen();
     });
 
+    // Any first interaction (click, tap or key) unlocks Web Audio. This also
+    // covers the auto-loaded game, where no Load button was ever clicked.
+    window.addEventListener('pointerdown', ensureAudio, true);
+
     window.addEventListener('keydown', function (event) {
+      ensureAudio();
       var tag = (event.target && event.target.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'select' || tag === 'textarea' || tag === 'button') return;
       if (machine.keyboard.keydown(event)) els.canvas.focus();
@@ -273,6 +299,7 @@
   async function init() {
     bindEvents();
     applyOptions();
+    applyScale();
 
     var biosFiles = FALLBACK.bios;
     var romFiles = FALLBACK.rom;

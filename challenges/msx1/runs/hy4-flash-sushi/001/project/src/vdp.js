@@ -30,6 +30,12 @@
     [252, 252, 252]  // 15 white
   ];
 
+  // Extract sprite bit `index` (counting from the left edge of the sprite).
+  // 8x8 patterns occupy only the low byte; 16x16 patterns use both bytes.
+  function spritePixel(bits, index, width) {
+    return (bits & (1 << (width - 1 - index))) !== 0;
+  }
+
   function TMS9918(ctx) {
     this.ctx = ctx;
     this.imageData = ctx.createImageData(WIDTH, HEIGHT);
@@ -262,67 +268,83 @@
       var pixels = this.pixels;
       var attr = (r[5] & 0x7f) << 7;
       var patternBase = (r[6] & 0x07) << 11;
-      var big = !!(r[1] & 0x01);
-      var magnify = !!(r[1] & 0x02);
+      // TMS9918 R1 bit 1 selects 16x16 sprites; bit 0 doubles either size.
+      var big = !!(r[1] & 0x02);
+      var magnify = !!(r[1] & 0x01);
       var size = (big ? 16 : 8) << (magnify ? 1 : 0);
       var scale = magnify ? 2 : 1;
       var touched = this.touched;
       var spriteCount = new Uint8Array(HEIGHT);
 
+      var patternBits = big ? 16 : 8;
+
       for (var y = 0; y < HEIGHT; y++) {
         touched.fill(0);
+        var visible = [];
         var count = 0;
+        var fifth = -1;
+
+        // The VDP checks sprites from 0 upwards and stops after four on a
+        // scanline.  Lower sprite numbers have priority when drawn.
         for (var s = 0; s < 32; s++) {
           var a = attr + s * 4;
           var sy = vram[a];
           if (sy === 0xd0) break; // terminator
-          if (sy > 191) continue;
-          var top = sy + 1;
+          // Y values 225..255 place the sprite just above the screen.
+          var top = (sy > 0xe0 ? sy - 256 : sy) + 1;
           if (y < top || y >= top + size) continue;
 
-          var name = vram[a + 2];
-          var colorByte = vram[a + 3];
+          if (count >= 4) {
+            if (fifth < 0) fifth = s;
+            continue;
+          }
+          count++;
+          visible.push({ index: s, top: top });
+        }
+        if (fifth >= 0) {
+          this.status = (this.status & 0xc0) | (fifth & 0x1f) | 0x40;
+        }
+        spriteCount[y] = count;
+
+        // Draw high indices first so that lower-numbered sprites end up on
+        // top, matching the TMS9918 priority rule.
+        for (var i = visible.length - 1; i >= 0; i--) {
+          var sprite = visible[i];
+          var sa = attr + sprite.index * 4;
+          var name = vram[sa + 2];
+          var colorByte = vram[sa + 3];
           var color = colorByte & 0x0f;
-          var row = Math.floor((y - top) / scale);
+          var row = Math.floor((y - sprite.top) / scale);
           var bits = 0;
           if (big) {
-            // A 16x16 sprite uses four consecutive 8x8 patterns:
-            // top-left, top-right, bottom-left, bottom-right.
-            var base = (name & 0xfc) | ((row >> 3) << 1);
-            var left = vram[patternBase + base * 8 + (row & 7)];
-            var right = vram[patternBase + (base + 1) * 8 + (row & 7)];
+            // Four 8x8 patterns per 16x16 sprite.  The VDP reads them as
+            // top-left=P0, top-right=P2, bottom-left=P1, bottom-right=P3.
+            var base = (name & 0xfc) * 8;
+            var half = row >> 3;
+            var line = row & 7;
+            var left = vram[patternBase + base + (half ? 8 : 0) + line];
+            var right = vram[patternBase + base + (half ? 24 : 16) + line];
             bits = (left << 8) | right; // upper byte = left half
           } else {
             bits = vram[patternBase + name * 8 + row];
           }
 
-          var opaque = false;
-          for (var bit = 0; bit < (big ? 16 : 8); bit++) {
-            if (bits & (1 << (15 - bit))) { opaque = true; break; }
-          }
-          if (!opaque) continue;
-
-          if (count >= 4) {
-            this.status = (this.status & 0xc0) | (s & 0x1f) | 0x40;
-            break;
-          }
-          count++;
-
-          var x = vram[a + 1];
+          var x = vram[sa + 1];
           if (colorByte & 0x80) x -= 32;
-          for (var pBit = 0; pBit < (big ? 16 : 8); pBit++) {
-            if (!(bits & (1 << (15 - pBit)))) continue;
+          for (var pBit = 0; pBit < patternBits; pBit++) {
+            if (!spritePixel(bits, pBit, patternBits)) continue;
             var px = x + pBit * scale;
             for (var sx = 0; sx < scale; sx++) {
               var xx = px + sx;
               if (xx < 0 || xx >= WIDTH) continue;
               if (touched[xx]) this.status |= 0x20; // sprite collision
               touched[xx] = 1;
-              pixels[y * WIDTH + xx] = color;
+              // Color 0 is transparent for sprites, but still participates
+              // in collision and fifth-sprite checks.
+              if (color !== 0) pixels[y * WIDTH + xx] = color;
             }
           }
         }
-        spriteCount[y] = count;
       }
     }
   };
