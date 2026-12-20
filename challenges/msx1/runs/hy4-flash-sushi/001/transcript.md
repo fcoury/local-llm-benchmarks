@@ -1,6 +1,6 @@
 # Public transcript
 
-Recorded dialogue and event index in UTC. Commands, raw tool output, images, hidden reasoning and internal summaries are excluded. Links and local paths may be redacted. Multiple attempts can include abandoned branches. See [prompt](prompt.md) for the task.
+Recorded dialogue and event index in UTC. Commands, raw tool output, images, hidden reasoning and internal summaries are excluded. Long blocks, byte sequences, links and local paths may be redacted. Multiple attempts can include abandoned branches. See [prompt](prompt.md) for the task.
 
 **2026-12-19T16:44:19.134Z · user**
 

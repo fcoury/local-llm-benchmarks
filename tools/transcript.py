@@ -4,6 +4,9 @@ import argparse, collections, datetime, html, io, json, pathlib, re, subprocess,
 def clean(s):
     s = re.sub(r'/(?:private/)?var/folders/\S+|/private/tmp/[^/\s]+/', '[local attachment] ', s)
     s = re.sub(r'/Users/[^/\s]+', '~', s)
+    s = re.sub(r'/home/[^/\s]+', '~', s)
+    s = re.sub(r'(?i)(?:\b(?:0x)?[0-9a-f]{2}([ ,:]+)){6,}(?:0x)?[0-9a-f]{2}', '[bytes omitted]', s)
+    s = re.sub(r'[a-zA-Z0-9+/]{100,}={0,2}', '[encoded data omitted]', s)
     return re.sub(r'https?://[^\s)]+', '[link]', s)
 
 def render(paths, kind, dest):
@@ -12,6 +15,8 @@ def render(paths, kind, dest):
         if isinstance(t,(int,float)):
             t = datetime.datetime.fromtimestamp(t/1000,datetime.timezone.utc).isoformat()
         counts[label] += 1
+        if body and (len(body)>4096 or re.search(r'<(?:analysis|summary|thinking|think|system-reminder)\b|system prompt|system-reminder|(?:hmm.{1,6}){6}',body,re.I)):
+            body='[long or internal block withheld]'
         if body:
             rows.append('**'+str(t or '')+' · '+label+'**\n\n<pre>'+html.escape(clean(body))+'</pre>\n')
         else:
@@ -68,7 +73,7 @@ def render(paths, kind, dest):
                     target=args.get('path','') if isinstance(args,dict) else ''
                     suffix=' '+target if re.fullmatch(r'(?:/workspace/)?(?:src/)?[\w.-]+\.(?:js|ts|html|py|css|mjs)',target or '') else ''
                     emit(t,'Call '+name+suffix)
-    intro='# Public transcript\n\nRecorded dialogue and event index in UTC. Commands, raw tool output, images, hidden reasoning and internal summaries are excluded. Links and local paths may be redacted. Multiple attempts can include abandoned branches. See [prompt](prompt.md) for the task.\n\n'
+    intro='# Public transcript\n\nRecorded dialogue and event index in UTC. Commands, raw tool output, images, hidden reasoning and internal summaries are excluded. Long blocks, byte sequences, links and local paths may be redacted. Multiple attempts can include abandoned branches. See [prompt](prompt.md) for the task.\n\n'
     (dest/'transcript.md').write_text(intro+'\n\n'.join(rows)+'\n')
     (dest/'metrics.json').write_text(json.dumps(dict(events=dict(counts),recorded_calls=sum(v for k,v in counts.items() if k.startswith(('Call ','Tool ')) and k not in ('Tool result','Tool error'))),indent=2)+'\n')
 

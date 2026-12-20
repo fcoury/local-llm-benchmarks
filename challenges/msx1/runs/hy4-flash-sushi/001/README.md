@@ -11,3 +11,15 @@ The later sprite work is included here. An independent Chromium check with Exper
 The first import matched jsMSX commit `b33e884436418c033da3792d4d5501d6cc5d38d7` byte for byte in z80.js and keyboard.js. See the retained [GPL](project/LICENSE) and [upstream credit](project/JSMSX-README.md). The implementation includes subsequent integration changes. Run `python3 server.py` inside project after restoring fixtures. Review server binding first.
 
 Source snapshot excludes local fixtures, dependencies and generated captures. Restore fixtures in the project root.
+
+Guided checkpoint at 285 calls, Antarctic Adventure selection
+
+![Guided checkpoint at 285 calls, Antarctic Adventure selection](screenshots/1-start.png)
+
+Same checkpoint, Castle Excellent title
+
+![Same checkpoint, Castle Excellent title](screenshots/3-start.png)
+
+Same checkpoint, The Castle title
+
+![Same checkpoint, The Castle title](screenshots/13-start.png)
