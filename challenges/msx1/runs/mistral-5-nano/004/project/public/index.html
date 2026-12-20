@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MSX1 Browser Emulator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>MSX1 Browser Emulator</h1>
+      <p>Local BIOS and cartridge images, rendered on a TMS9918-compatible display.</p>
+    </header>
+    <section class="controls" aria-label="Emulator controls">
+      <label>BIOS
+        <select id="bios" aria-label="BIOS image"></select>
+      </label>
+      <label>Cartridge
+        <select id="rom" aria-label="Cartridge image"></select>
+      </label>
+      <button id="start" type="button">Load &amp; start</button>
+      <button id="pause" type="button" disabled>Pause</button>
+      <button id="reset" type="button" disabled>Reset</button>
+    </section>
+    <section class="display">
+      <canvas id="screen" width="256" height="192" tabindex="0" aria-label="MSX1 screen. Click here and use the keyboard to play."></canvas>
+    </section>
+    <p id="status" role="status" aria-live="polite">Loading images…</p>
+    <details>
+      <summary>Keyboard and controls</summary>
+      <p>Click the screen to capture the keyboard. Use the MSX keyboard: arrows, Space, Enter, letters, numbers, Shift, Control, Tab, Escape, and function keys. Pause releases all keys. F12 is left to the browser.</p>
+    </details>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "events": {
+    "user": 1,
+    "assistant": 3,
+    "Tool vibe.todo \u00b7 completed": 1,
+    "Tool file_system.bash \u00b7 completed": 9,
+    "Tool tool \u00b7 completed": 1
+  },
+  "recorded_calls": 11
+}

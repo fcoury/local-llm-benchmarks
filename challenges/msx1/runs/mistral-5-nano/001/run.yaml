@@ -1,0 +1,7 @@
+model: "Mistral 5 Nano Preview"
+engine: "MLX"
+harness: "Vibe"
+hardware: "Apple M5 Max, 128 GiB"
+configuration: "NemoChonk 95B-A7B Preview"
+session_sha256: "b27dd45151b734ece46f5f92e02542aa5cd36cba50cfc4f10b6acec7ab82429f"
+source_files: 0

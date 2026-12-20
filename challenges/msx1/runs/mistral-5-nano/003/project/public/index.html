@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MSX1 Browser Emulator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>MSX1 Browser Emulator</h1>
+    <section class="controls" aria-label="Emulator controls">
+      <label>BIOS
+        <select id="bios"></select>
+      </label>
+      <label>Cartridge
+        <select id="rom">
+          <option value="">BIOS only</option>
+        </select>
+      </label>
+      <button id="load" type="button">Load / reset</button>
+      <button id="pause" type="button">Pause</button>
+    </section>
+    <section class="screen-wrap">
+      <canvas id="screen" width="256" height="192" aria-label="MSX screen"></canvas>
+    </section>
+    <p id="status" role="status">Loading local ROM images…</p>
+    <details>
+      <summary>Keyboard</summary>
+      <p>Click the screen to give it focus. Arrow keys, letters, numbers, Enter, Space, Shift, Control, Escape, Tab, Backspace, and function keys are mapped to the MSX keyboard.</p>
+    </details>
+    <p class="hint">ROM and BIOS files are read only from this machine’s local <code>bios/</code> and <code>rom/</code> folders.</p>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

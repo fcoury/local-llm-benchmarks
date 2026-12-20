@@ -1,0 +1,12 @@
+{
+  "name": "local-msx1-browser-emulator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A dependency-free MSX1 emulator for the ROM images in this workspace.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "test:browser": "node scripts/browser-test.js"
+  }
+}

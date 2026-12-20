@@ -1,0 +1,13 @@
+{
+  "events": {
+    "Tool vibe.web_fetch \u00b7 completed": 9,
+    "assistant": 16,
+    "Tool file_system.bash \u00b7 completed": 36,
+    "Tool file_system.edit \u00b7 completed": 19,
+    "Tool file_system.read_file \u00b7 completed": 39,
+    "Tool file_system.write_file \u00b7 completed": 9,
+    "Checkpoint": 1,
+    "Tool vibe.todo \u00b7 completed": 3
+  },
+  "recorded_calls": 115
+}

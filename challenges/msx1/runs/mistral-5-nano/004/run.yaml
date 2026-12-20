@@ -1,0 +1,7 @@
+model: "Mistral 5 Nano Preview"
+engine: "Sushi"
+harness: "Vibe"
+hardware: "Apple M5 Max, 128 GiB"
+configuration: "NemoChonk 95B-A7B Preview"
+session_sha256: "3bc06e2e0481eb488f65e2a9832bedd0cee6b92bb9158b33329521feb0370ab2"
+source_files: 13
