@@ -1,0 +1,142 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+
+#app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #4fc3f7;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+}
+
+#controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+label {
+    color: #b0b0b0;
+    font-size: 14px;
+}
+
+select, input[type="file"] {
+    background: #2a2a4a;
+    color: #e0e0e0;
+    border: 1px solid #4fc3f7;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+select:focus, input:focus {
+    outline: none;
+    border-color: #81d4fa;
+    box-shadow: 0 0 5px rgba(79, 195, 247, 0.3);
+}
+
+button {
+    background: #4fc3f7;
+    color: #1a1a2e;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: #81d4fa;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(79, 195, 247, 0.4);
+}
+
+button:disabled {
+    background: #555;
+    color: #888;
+    cursor: not-allowed;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#screen-container {
+    background: #000;
+    border: 3px solid #4fc3f7;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 20px rgba(79, 195, 247, 0.3);
+}
+
+#screen {
+    display: block;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+#status {
+    text-align: center;
+    padding: 10px;
+    color: #b0b0b0;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    color: #666;
+    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    #controls {
+        flex-direction: column;
+    }
+    
+    .control-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    select, input[type="file"] {
+        flex: 1;
+    }
+}

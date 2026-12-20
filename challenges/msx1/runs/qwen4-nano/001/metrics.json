@@ -1,0 +1,14 @@
+{
+  "events": {
+    "user": 1,
+    "Call bash": 71,
+    "Tool result": 55,
+    "assistant": 1,
+    "Call write": 16,
+    "length": 2,
+    "Tool error": 32,
+    "Compaction": 1,
+    "aborted": 1
+  },
+  "recorded_calls": 87
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSX1 Emulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="sidebar">
+            <h2>MSX1 Emulator</h2>
+            <div class="section">
+                <h3>BIOS</h3>
+                <select id="bios-select">
+                    <option value="cbios_msx1.rom">CBIOS (MSX1)</option>
+                    <option value="cbios_main_msx1.rom">CBIOS Main (MSX1)</option>
+                    <option value="cbios_logo_msx1.rom">CBIOS Logo (MSX1)</option>
+                    <option value="expert_1.0_basic-bios1.rom">Expert 1.0</option>
+                    <option value="expert_1.1_basic-bios1.rom">Expert 1.1</option>
+                    <option value="hotbit_1.2_basic-bios1.rom">Hotbit 1.2</option>
+                </select>
+            </div>
+            <div class="section">
+                <h3>ROM / Disk</h3>
+                <select id="rom-select">
+                    <option value="">-- Select ROM --</option>
+                </select>
+                <button id="load-btn">Load & Run</button>
+            </div>
+            <div class="section">
+                <h3>Controls</h3>
+                <button id="reset-btn">Reset</button>
+                <button id="pause-btn">Pause</button>
+                <div class="slider-group">
+                    <label>Speed: <span id="speed-val">100%</span></label>
+                    <input type="range" id="speed-slider" min="10" max="200" value="100">
+                </div>
+                <div class="slider-group">
+                    <label>Volume: <span id="vol-val">80%</span></label>
+                    <input type="range" id="vol-slider" min="0" max="100" value="80">
+                </div>
+            </div>
+            <div class="section">
+                <h3>Joystick 1</h3>
+                <div class="joystick-info">
+                    <p>Keyboard controls:</p>
+                    <p>WASD = Up/Left/Down/Right</p>
+                    <p>IJKL = Fire buttons</p>
+                </div>
+            </div>
+            <div class="section">
+                <h3>Info</h3>
+                <div id="info-panel">
+                    <p>CPU: Z80 @ 3.58 MHz</p>
+                    <p>RAM: 64KB (expandable)</p>
+                    <p>VRAM: 16KB</p>
+                    <p id="status-text">Ready</p>
+                </div>
+            </div>
+        </div>
+        <div id="main">
+            <div id="screen-container">
+                <canvas id="screen" width="768" height="532"></canvas>
+            </div>
+            <div id="toolbar">
+                <button id="btn-fullscreen">⛶ Fullscreen</button>
+                <button id="btn-screenshot">📷 Screenshot</button>
+                <select id="aspect-select">
+                    <option value="4:3">4:3</option>
+                    <option value="16:9">16:9</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div id="file-drop-overlay">
+        <p>Drop BIOS/ROM file here</p>
+    </div>
+
+    <script src="emulator/z80.js"></script>
+    <script src="emulator/vdp.js"></script>
+    <script src="emulator/keyboard.js"></script>
+    <script src="emulator/pPI.js"></script>
+    <script src="emulator/slot.js"></script>
+    <script src="emulator/cartridge.js"></script>
+    <script src="emulator/mapper.js"></script>
+    <script src="emulator/msx.js"></script>
+    <script src="emulator/audio.js"></script>
+    <script src="emulator/main.js"></script>
+</body>
+</html>

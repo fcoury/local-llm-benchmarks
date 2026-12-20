@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MSX1 Emulator Test</title>
+    <style>
+        body { 
+            font-family: monospace; 
+            background: #1a1a2e; 
+            color: #e0e0e0; 
+            padding: 20px; 
+        }
+        .test-container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+        }
+        .test-result { 
+            margin: 10px 0; 
+            padding: 10px; 
+            border-radius: 4px; 
+        }
+        .success { background: #2d5a2d; border: 1px solid #4fc3f7; }
+        .error { background: #5a2d2d; border: 1px solid #ff5555; }
+        canvas { 
+            border: 2px solid #4fc3f7; 
+            background: #000; 
+            margin: 10px 0; 
+            display: none;
+        }
+        button { 
+            background: #4fc3f7; 
+            color: #1a1a2e; 
+            border: none; 
+            padding: 10px 20px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            margin: 5px;
+            font-family: inherit;
+        }
+        button:hover { background: #81d4fa; }
+        .file-input { margin: 10px 0; }
+        select, input[type="file"] { 
+            background: #2a2a4a; 
+            color: #e0e0e0; 
+            border: 1px solid #4fc3f7; 
+            padding: 5px; 
+            margin: 5px;
+        }
+        #screen { display: block; margin: 10px auto; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>MSX1 Emulator Test</h1>
+        
+        <div id="results"></div>
+        
+        <!-- File inputs for testing -->
+        <div class="file-input">
+            <label>BIOS File: <input type="file" id="bios-file" accept=".rom,.bin"></label>
+        </div>
+        
+        <div class="file-input">
+            <label>ROM File: <input type="file" id="rom-file" accept=".rom,.bin"></label>
+        </div>
+        
+        <button onclick="loadSystem()">Load System</button>
+        <button onclick="resetSystem()">Reset</button>
+        <button onclick="togglePause()">Pause/Resume</button>
+        
+        <div>
+            <canvas id="screen" width="768" height="532"></canvas>
+        </div>
+        
+        <div id="status">Ready</div>
+        
+        <!-- Control buttons -->
+        <div>
+            <button onclick="createImageData()">Create ImageData</button>
+            <button onclick="clearScreen()">Clear Screen</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { MSXEmulator } from './msx.js';
+        
+        let emulator;
+        let running = false;
+        let animationId;
+        
+        function log(message, isError = false) {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `test-result ${isError ? 'error' : 'success'}`;
+            div.textContent = message;
+            results.appendChild(div);
+            console.log(message);
+        }
+        
+        function updateStatus(message) {
+            document.getElementById('status').textContent = message;
+        }
+        
+        window.loadSystem = async function() {
+            try {
+                const biosInput = document.getElementById('bios-file');
+                const romInput = document.getElementById('rom-file');
+                
+                if (biosInput.files.length === 0 || romInput.files.length === 0) {
+                    log('Please select both BIOS and ROM files', true);
+                    return;
+                }
+                
+                const biosData = await biosInput.files[0].arrayBuffer();
+                const romData = await romInput.files[0].arrayBuffer();
+                
+                emulator = new MSXEmulator(document.getElementById('screen'));
+                emulator.setBIOS(new Uint8Array(biosData));
+                emulator.setROM(new Uint8Array(romData));
+                
+                log('BIOS and ROM loaded successfully');
+                
+                // Start emulation
+                emulator.start();
+                running = true;
+                updateStatus('Emulation running');
+                
+                // Start render loop
+                renderLoop();
+                
+            } catch (error) {
+                log(`Error: ${error.message}`, true);
+                console.error('Emulation error:', error);
+            }
+        };
+        
+        window.resetSystem = function() {
+            if (emulator) {
+                emulator.reset();
+                log('System reset');
+            }
+        };
+        
+        window.togglePause = function() {
+            if (!emulator) return;
+            
+            if (running) {
+                emulator.stop();
+                running = false;
+                updateStatus('Paused');
+            } else {
+                emulator.start();
+                running = true;
+                updateStatus('Running');
+            }
+        };
+        
+        window.createImageData = function() {
+            if (!emulator) return;
+            
+            const screenData = emulator.vdp.getScreenData();
+            const imageData = new ImageData(256, 192);
+            
+            // Convert screen data to ImageData
+            for (let i = 0; i < screenData.length; i += 2) {
+                const pixel = screenData[i] | (screenData[i + 1] << 8);
+                const color = (pixel & 0x0F) << 4; // Simple color conversion
+                const idx = i * 4;
+                
+                imageData.data[idx] = color;     // R
+                imageData.data[idx + 1] = color; // G
+                imageData.data[idx + 2] = color; // B
+                imageData.data[idx + 3] = 255;  // A
+            }
+            
+            const canvas = document.getElementById('screen');
+            const ctx = canvas.getContext('2d');
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = 256;
+            tempCanvas.height = 192;
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCtx.putImageData(imageData, 0, 0);
+            
+            // Scale to canvas size
+            const scale = Math.min(canvas.width / 256, canvas.height / 192);
+            const imgWidth = 256 * scale;
+            const imgHeight = 192 * scale;
+            const x = (canvas.width - imgWidth) / 2;
+            const y = (canvas.height - imgHeight) / 2;
+            
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(tempCanvas, 0, 0, 256, 192, x, y, imgWidth, imgHeight);
+            
+            log('Image data created');
+        };
+        
+        window.clearScreen = function() {
+            const canvas = document.getElementById('screen');
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            log('Screen cleared');
+        };
+        
+        function renderLoop() {
+            if (!emulator || !running) return;
+            
+            // Run emulator for one frame
+            emulator.step();
+            
+            // Render screen
+            updateScreen();
+            
+            // Continue loop
+            animationId = requestAnimationFrame(renderLoop);
+        }
+        
+        function updateScreen() {
+            const screenData = emulator.vdp.getScreenData();
+            const canvas = document.getElementById('screen');
+            const ctx = canvas.getContext('2d');
+            
+            // Create image data from screen data
+            const imageData = new ImageData(256, 192);
+            
+            // Convert screen data to ImageData
+            for (let i = 0; i < screenData.length; i += 2) {
+                const pixel = screenData[i] | (screenData[i + 1] << 8);
+                const color = (pixel & 0x0F) << 4; // Simple color conversion
+                const idx = i * 4;
+                
+                imageData.data[idx] = color;     // R
+                imageData.data[idx + 1] = color; // G
+                imageData.data[idx + 2] = color; // B
+                imageData.data[idx + 3] = 255;  // A
+            }
+            
+            // Create temporary canvas for 256x192
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = 256;
+            tempCanvas.height = 192;
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCtx.putImageData(imageData, 0, 0);
+            
+            // Scale to canvas size
+            const scale = Math.min(canvas.width / 256, canvas.height / 192);
+            const imgWidth = 256 * scale;
+            const imgHeight = 192 * scale;
+            const x = (canvas.width - imgWidth) / 2;
+            const y = (canvas.height - imgHeight) / 2;
+            
+            // Clear canvas
+            ctx.fillStyle = 'black';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw scaled image
+            ctx.drawImage(tempCanvas, 0, 0, 256, 192, x, y, imgWidth, imgHeight);
+        }
+    </script>
+</body>
+</html>

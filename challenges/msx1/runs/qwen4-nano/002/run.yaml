@@ -1,0 +1,7 @@
+model: "Qwen4 35B A3B 4bit"
+engine: "NanoAttention + DFlash-2"
+harness: "Pi"
+hardware: "Apple M5 Max, 128 GiB"
+configuration: "256K greedy, 8f55c01, draft cb9d9b2"
+session_sha256: "1d49a99b241772f17c9cd4f63048e584f147a7f31b1ab3b2e21e6e1260d8a4fa"
+source_files: 21

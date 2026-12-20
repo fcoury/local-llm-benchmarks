@@ -1,0 +1,16 @@
+{
+  "name": "msx1-emulator",
+  "version": "1.0.0",
+  "description": "MSX1 Emulator in JavaScript",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

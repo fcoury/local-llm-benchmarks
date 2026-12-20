@@ -1,0 +1,9 @@
+{
+  "events": {
+    "user": 1,
+    "Call bash": 27,
+    "Tool result": 27,
+    "aborted": 1
+  },
+  "recorded_calls": 27
+}

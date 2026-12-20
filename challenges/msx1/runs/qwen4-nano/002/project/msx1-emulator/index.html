@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSX1 Emulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>MSX1 Emulator</h1>
+            <div id="controls">
+                <div class="control-group">
+                    <label for="bios-select">BIOS:</label>
+                    <select id="bios-select">
+                        <option value="">Select BIOS...</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="rom-select">ROM:</label>
+                    <select id="rom-select">
+                        <option value="">Select ROM...</option>
+                    </select>
+                </div>
+                <button id="btn-load">Load & Start</button>
+                <button id="btn-reset" disabled>Reset</button>
+                <button id="btn-pause" disabled>Pause</button>
+            </div>
+            <div class="control-group">
+                <label for="file-upload">Or upload files:</label>
+                <input type="file" id="file-upload" accept=".rom,.bin,.mx1,.mx2,.sl1,.disk,.dsk">
+            </div>
+        </header>
+        <main>
+            <div id="screen-container">
+                <canvas id="screen" width="768" height="532"></canvas>
+            </div>
+            <div id="status">Load a BIOS and ROM to start the emulator</div>
+        </main>
+        <footer>
+            <p>MSX1 Emulator &copy; 2024 | Supports .rom BIOS and ROM images</p>
+        </footer>
+    </div>
+    <script type="module" src="emulator.js"></script>
+</body>
+</html>
