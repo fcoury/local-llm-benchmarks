@@ -1,0 +1,7 @@
+model: "DeepSeek V4.1 Flash 1214"
+engine: "oMLX"
+harness: "DSH"
+hardware: "Apple M5 Max, 128 GiB"
+configuration: "oQ2e MTP temperature 0"
+session_sha256: "4c028dab4b6e35e13a76b2f89480584239e187cc08745cbff00856878b8b891f"
+source_files: 0

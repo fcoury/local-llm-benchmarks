@@ -1,0 +1,14 @@
+{
+  "name": "msx1-web-emulator",
+  "version": "1.0.0",
+  "description": "Browser-based MSX1 emulator (Z80 + TMS9918A VDP)",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "test": "node tests/run.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "events": {
+    "user": 1,
+    "Call bash": 95,
+    "Job completed": 95
+  },
+  "recorded_calls": 95
+}
