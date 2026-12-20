@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MSX1 in the Browser</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>MSX1 <span>in the browser</span></h1>
+    <p>Load a BIOS from <code>bios/</code> and a cartridge from <code>rom/</code>.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Machine</h2>
+
+      <label for="bios-select">BIOS</label>
+      <select id="bios-select"></select>
+
+      <label for="rom-select">Cartridge</label>
+      <select id="rom-select"></select>
+
+      <div class="buttons">
+        <button id="load-button" class="primary">Load &amp; run</button>
+        <button id="restart-button">Restart</button>
+        <button id="pause-button">Pause</button>
+      </div>
+
+      <h2>Options</h2>
+      <label for="speed-select">Speed</label>
+      <select id="speed-select">
+        <option value="0.5">0.5&times; (slow)</option>
+        <option value="1" selected>1&times; (50/60 Hz)</option>
+        <option value="2">2&times;</option>
+      </select>
+
+      <label for="volume-range">Volume <span id="volume-label">18%</span></label>
+      <input id="volume-range" type="range" min="0" max="50" value="18">
+
+      <label class="checkbox">
+        <input id="mute-checkbox" type="checkbox">
+        Mute PSG
+      </label>
+
+      <button id="fullscreen-button">Fullscreen</button>
+
+      <h2>Keyboard</h2>
+      <p class="hint">
+        The normal keys map to the MSX keyboard. <kbd>F1</kbd>–<kbd>F5</kbd>
+        are function keys, <kbd>Alt</kbd> is GRAPH, <kbd>CapsLock</kbd> is CAPS,
+        <kbd>Esc</kbd> is ESC, and <kbd>Enter</kbd> is RETURN.
+      </p>
+      <p class="hint">Click the screen first if key presses do not register.</p>
+
+      <div id="status" role="status">Starting…</div>
+      <div id="error" hidden></div>
+    </section>
+
+    <section class="screen-area">
+      <div class="bezel">
+        <canvas id="screen" width="256" height="192" tabindex="0"
+                aria-label="MSX1 screen"></canvas>
+      </div>
+      <div class="screen-caption">
+        <span id="game-label">No cartridge loaded</span>
+        <span id="mapper-label"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built from a Z80 core and PAL/MSX VDP model derived from
+    <a href="https://github.com/gmarty/jsMSX">jsMSX</a> (GPL). BIOS and ROM files
+    are read directly from this directory; nothing is uploaded anywhere.
+  </footer>
+
+  <script src="src/z80.js"></script>
+  <script src="src/keyboard.js"></script>
+  <script src="src/vdp.js"></script>
+  <script src="src/psg.js"></script>
+  <script src="src/machine.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
