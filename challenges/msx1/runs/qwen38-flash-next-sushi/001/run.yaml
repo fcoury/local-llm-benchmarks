@@ -1,0 +1,7 @@
+model: "Qwen3.8 Flash Next 4bpw"
+engine: "Sushi 1.11.1"
+harness: "Qwen Code 0.30.8"
+hardware: "Apple M5 Max, 128 GiB"
+configuration: "cadcacbd, xhigh, temperature 1, top-p 0.95, top-k 20, context 262144, output 32768, MTP and vision"
+session_sha256: "fdf105fc7683c63ad488950d63f46052935d4bf00f727a7a3ac19b6ea063c944"
+source_files: 12

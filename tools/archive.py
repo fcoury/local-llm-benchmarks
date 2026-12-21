@@ -11,8 +11,8 @@ from transcript import render
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('kind', choices=['Pi', 'DSH', 'Vibe'])
-    parser.add_argument('session', type=Path, help='Pi JSONL, DSH Zstandard journal or Vibe journal tar')
+    parser.add_argument('kind', choices=['Pi', 'DSH', 'Vibe', 'QwenCode'])
+    parser.add_argument('session', type=Path, help='Pi or Qwen Code JSONL, DSH Zstandard journal or Vibe journal tar')
     parser.add_argument('private_dir', type=Path)
     args = parser.parse_args()
     os.umask(0o077)
@@ -24,7 +24,7 @@ def main():
         parser.error('Use a private directory (mode 700)')
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         packed = Path(tmp) / 'native.zst'
-        with args.session.open('rb') as source, packed.open('wb') as out:
+        with args.session.open('rb', buffering=0) as source, packed.open('wb') as out:
             if source.read(4) == bytes.fromhex('28b52ffd'):
                 source.seek(0)
                 shutil.copyfileobj(source, out)

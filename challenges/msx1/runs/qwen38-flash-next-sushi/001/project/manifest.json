@@ -1,0 +1,161 @@
+{
+  "bios": [
+    {
+      "name": "cbios_msx1.rom",
+      "path": "bios/cbios_msx1.rom",
+      "size": 49152
+    },
+    {
+      "name": "cbios_main_msx1.rom",
+      "path": "bios/cbios_main_msx1.rom",
+      "size": 32768
+    },
+    {
+      "name": "expert_1.0_basic-bios1.rom",
+      "path": "bios/expert_1.0_basic-bios1.rom",
+      "size": 32768
+    },
+    {
+      "name": "expert_1.1_basic-bios1.rom",
+      "path": "bios/expert_1.1_basic-bios1.rom",
+      "size": 32768
+    },
+    {
+      "name": "hotbit_1.2_basic-bios1.rom",
+      "path": "bios/hotbit_1.2_basic-bios1.rom",
+      "size": 32768
+    },
+    {
+      "name": "cbios_logo_msx1.rom",
+      "path": "bios/cbios_logo_msx1.rom",
+      "size": 16384
+    }
+  ],
+  "rom": [
+    {
+      "name": "antartic-adventure.rom",
+      "path": "rom/antartic-adventure.rom",
+      "size": 16384,
+      "mapper": "mirrored",
+      "title": "Antarctic Adventure",
+      "company": "Konami",
+      "year": "1984"
+    },
+    {
+      "name": "blockbuster.rom",
+      "path": "rom/blockbuster.rom",
+      "size": 32768,
+      "mapper": "mirrored",
+      "title": "Block Buster",
+      "company": "RoboSoft Inc",
+      "year": "2021",
+      "remark": "MSXDev2021"
+    },
+    {
+      "name": "castle-excellent.rom",
+      "path": "rom/castle-excellent.rom",
+      "size": 32768,
+      "mapper": "0x4000",
+      "title": "Castle Excellent",
+      "company": "ASCII",
+      "year": "1986"
+    },
+    {
+      "name": "circus-charlie.rom",
+      "path": "rom/circus-charlie.rom",
+      "size": 16384,
+      "mapper": "mirrored",
+      "title": "Circus Charlie",
+      "company": "Konami",
+      "year": "1984",
+      "hz": 50
+    },
+    {
+      "name": "fantastic-football.rom",
+      "path": "rom/fantastic-football.rom",
+      "size": 49152,
+      "mapper": "mirrored",
+      "title": "Fantastic Football",
+      "company": "Zoran Majcenić",
+      "year": "2021",
+      "remark": "MSXDev2021"
+    },
+    {
+      "name": "kings-valley-2.rom",
+      "path": "rom/kings-valley-2.rom",
+      "size": 131072,
+      "mapper": "konamiscc",
+      "title": "King's Valley 2 - The Seal Of El Giza",
+      "company": "Konami",
+      "year": "1988",
+      "remark": "FRS patch"
+    },
+    {
+      "name": "kings-valley-enhanced.rom",
+      "path": "rom/kings-valley-enhanced.rom",
+      "size": 3866624,
+      "mapper": "ascii16",
+      "title": "King's Valley",
+      "company": "Konami",
+      "year": "1985",
+      "remark": "Enhanced version by NOP"
+    },
+    {
+      "name": "magical-tree.rom",
+      "path": "rom/magical-tree.rom",
+      "size": 16384,
+      "mapper": "mirrored",
+      "title": "Magical Tree",
+      "company": "Konami",
+      "year": "1984"
+    },
+    {
+      "name": "pac-01.rom",
+      "path": "rom/pac-01.rom",
+      "size": 32768,
+      "mapper": "mirrored",
+      "title": "PAC-01",
+      "company": "ARC8",
+      "year": "2021",
+      "remark": "MSXDev2021"
+    },
+    {
+      "name": "playhouse-strippoker.rom",
+      "path": "rom/playhouse-strippoker.rom",
+      "size": 65536,
+      "mapper": "ascii16",
+      "title": "Playhouse Strippoker",
+      "company": "Eurosoft",
+      "year": "1988"
+    },
+    {
+      "name": "raven.rom",
+      "path": "rom/raven.rom",
+      "size": 16384,
+      "mapper": "mirrored",
+      "title": "Raven",
+      "company": "Micha Mulder",
+      "year": "2021",
+      "remark": "MSXDev2021"
+    },
+    {
+      "name": "solo.rom",
+      "path": "rom/solo.rom",
+      "size": 49152,
+      "mapper": "mirrored",
+      "title": "S.o.l.o",
+      "company": "Roolandoo",
+      "year": "2021",
+      "remark": "MSXDev2021 - English Version"
+    },
+    {
+      "name": "the-castle.rom",
+      "path": "rom/the-castle.rom",
+      "size": 32768,
+      "mapper": "mirrored",
+      "title": "The Castle",
+      "company": "ASCII",
+      "year": "1986"
+    }
+  ]
+}

@@ -44,3 +44,4 @@ DeepSeek Sushi records 001 and 002 cover the initial task and its continuation. 
 | [qwen4-nano · 003](runs/qwen4-nano/003/) | — | 27 | Guard interrupted repeated BIOS inspection after 27 successful tools |
 | [qwen4-nano · 004](runs/qwen4-nano/004/) | — | 2 | Two tools, followed by a 16,384-token reasoning response that exhausted the output limit |
 | [qwen4-nano · 005](runs/qwen4-nano/005/) | 1 | 60 | Only z80.js was delivered |
+| [qwen38-flash-next-sushi · 001](runs/qwen38-flash-next-sushi/001/) | 12 | 2816 | Antarctic Adventure steering verified, 11 of 13 showed recognizable output |

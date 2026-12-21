@@ -1,0 +1,22 @@
+{
+  "events": {
+    "user": 16,
+    "assistant": 670,
+    "Call run_shell_command": 1808,
+    "Tool result": 2686,
+    "Call run_shell": 1,
+    "Tool error": 130,
+    "Call write_file": 250,
+    "Call edit": 374,
+    "Call tool_search": 6,
+    "Call tool_call": 17,
+    "Call read_file": 280,
+    "Call write": 6,
+    "Call grep_search": 56,
+    "Call edit_file": 5,
+    "Call display_image": 11,
+    "Call ask_user_question": 1,
+    "Call read_file_file_path": 1
+  },
+  "recorded_calls": 2816
+}

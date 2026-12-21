@@ -48,6 +48,20 @@ def render(paths, kind, dest):
         for line in data.splitlines():
             e=json.loads(line)
             t=e.get('timestamp',e.get('time'))
+            if kind=='QwenCode':
+                pair = (e.get('type'), e.get('provenance'))
+                if pair == ('tool_result', 'tool_result'):
+                    status = e.get('toolCallResult', {}).get('status')
+                    emit(t, {'success': 'Tool result', 'error': 'Tool error'}.get(status, 'Unknown status'))
+                elif pair in (('user', 'real_user'), ('assistant', 'assistant_output')):
+                    for part in e.get('message', {}).get('parts', []):
+                        if part.get('thought') or 'thoughtSignature' in part:
+                            continue
+                        if part.get('text', '').strip():
+                            emit(t, e['type'], part['text'])
+                        if e['type'] == 'assistant' and 'functionCall' in part:
+                            emit(t, 'Call ' + tool(part['functionCall'].get('name')))
+                continue
             if kind=='Pi':
                 if e['type']=='compaction': emit(t,'Compaction')
                 m=e.get('message',{})
@@ -79,7 +93,7 @@ def render(paths, kind, dest):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('kind',choices=['Vibe','Pi','DSH'])
+    p.add_argument('kind',choices=['Vibe','Pi','DSH','QwenCode'])
     p.add_argument('archive',nargs='+',type=pathlib.Path)
     p.add_argument('--dest',required=True,type=pathlib.Path)
     args=p.parse_args()

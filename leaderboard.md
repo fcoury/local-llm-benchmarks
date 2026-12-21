@@ -4,6 +4,7 @@ Each row describes the strongest evidence recovered for that configuration. The 
 
 | Model and engine | Observed result | Key limitation |
 |---|---|---|
+| [Qwen3.8 Flash Next · Sushi](challenges/msx1/runs/qwen38-flash-next-sushi/001/) | Steered in Antarctic Adventure. Recognizable output on 11 of 13 cartridges. | Guided. Two boot failures, corrupted Circus Charlie and Castle graphics, audio quality unresolved |
 | [Hy4 Flash · Sushi](challenges/msx1/runs/hy4-flash-sushi/001/) | Keyboard selection reached the Antarctic Adventure map. Castle Excellent reached a room. | Guided, jsMSX reuse, sprite accuracy and stable gameplay unresolved |
 | [DeepSeek 1214 · Sushi](challenges/msx1/runs/deepseek-1214-sushi-stq27/009/) | Antarctic Adventure took 280 frames over the same distance as openMSX. Audio controls tested in an earlier round. | Multiple interventions. Castle walks still about 13% fast |
 | [DeepSeek 1214 · DwarfStar](challenges/msx1/runs/deepseek-1214-dwarfstar-q2/001/) | CPU, video, audio and machine code delivered | No browser entry point |

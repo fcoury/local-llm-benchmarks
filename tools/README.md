@@ -6,7 +6,7 @@ Use Python 3.10+ and the zstd CLI. Run from the repository root. Export a closed
 python3 tools/archive.py Pi /path/to/session.jsonl "$HOME/.local/share/llm-private"
 ```
 
-The command saves a private, content-addressed Zstandard archive and creates a fresh review directory. It never publishes or stages files. For DSH, use `DSH` and its native session.v4.jsonl.zstd. For Vibe, use `Vibe` and a tar of one session’s journal JSONL segments. Keep child sessions separate. A compressed journal can also be rendered directly with `python3 tools/transcript.py Pi native.zst --dest /path/to/new-review`.
+The command saves a private, content-addressed Zstandard archive and creates a fresh review directory. It never publishes or stages files. For Qwen Code, use `QwenCode` with a single native session JSONL containing message parts and provenance. For DSH, use `DSH` and its native session.v4.jsonl.zstd. For Vibe, use `Vibe` and a tar of one session’s journal JSONL segments. Keep child sessions separate. A compressed journal can also be rendered directly with `python3 tools/transcript.py Pi native.zst --dest /path/to/new-review`.
 
 ## Before publishing
 
